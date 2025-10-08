@@ -1,0 +1,28 @@
+Official Salesforce References
+
+1. Embedded Service Chat (Web) Developer Guide
+The PDF version includes a section on “Display the Default Chat Button”, and how you can configure whether it’s shown. 
+
+It describes the setting embeddedservice_bootstrap.settings.hideChatButtonOnLoad (or embedded_svc.settings.displayHelpButton = false in older versions) to hide the default button on initial load.
+
+But it also notes that after refresh / chat close, the button returns to its “initial state” unless overridden. 
+
+
+
+2. Show/Hide the Chat Button – Messaging for Web Reference
+This describes how you can initially hide the chat button (via hideChatButtonOnLoad) and control it during runtime via utilAPI.showChatButton() / utilAPI.hideChatButton(). 
+
+It also explicitly states that these API calls don’t persist across full page refreshes (i.e. no “session continuity”) and that hiding is not allowed while the chat window is already open. 
+
+
+
+3. Utilities API – Enhanced Web Chat
+This page documents utilAPI.hideChatButton() and caveats:
+
+> “This method hides the chat button … you can’t hide the chat button if the chat window is already showing. Also, this method doesn’t have session continuity; for example, after a refresh, the button returns to its initial state.” 
+
+
+
+
+4. Embedded Service – Bootstrap Chat (legacy docs)
+The older “Embedded Service Bootstrap Chat” page describes how to hide the standard button via the snippet, e.g. embedded_svc.settings.displayHelpButton = false.
