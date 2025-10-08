@@ -1,0 +1,43 @@
+Using MutationObserver + utilAPI
+
+This ensures that whenever Salesforce re-injects the chat button into the DOM, it’s immediately hidden again.
+
+<script>
+    // Function to hide the Salesforce default chat button
+    function hideSalesforceChatButton() {
+        const defaultButton = document.querySelector('.embeddedServiceHelpButton');
+        if (defaultButton) {
+            defaultButton.style.display = 'none';
+        }
+    }
+
+    // Use MutationObserver to watch for DOM changes
+    const observer = new MutationObserver(() => {
+        hideSalesforceChatButton();
+    });
+
+    // Start observing changes to the page body
+    observer.observe(document.body, { childList: true, subtree: true });
+
+    // Hide immediately when bootstrap is ready
+    window.addEventListener("onEmbeddedMessagingReady", function() {
+        embeddedservice_bootstrap.utilAPI.hideChatButton();
+        hideSalesforceChatButton();
+    });
+
+    // Your own custom button to start chat
+    function launchCustomChat() {
+        embeddedservice_bootstrap.utilAPI.launchChat();
+    }
+</script>
+
+<!-- Your custom button -->
+<button onclick="launchCustomChat()" style="background:#005fb2;color:white;padding:10px 20px;border:none;border-radius:6px;cursor:pointer;">
+    💬 Chat with Support
+</button>
+
+Explanation:
+
+The MutationObserver keeps watching for the Salesforce DOM changes and re-hides the default button.
+
+The custom button (launchCustomChat()) calls the same API method that the default Salesforce button uses internally.
